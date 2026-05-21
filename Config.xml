@@ -1,0 +1,45 @@
+<!--
+### IOT_dummy configuration file ###
+This file contains all the parameters that can be changed to modify how the dummy client and server work.
+-->
+<Config>
+	<Client>
+		<!-- Parameters used when connecting to the dummy server -->
+		<Connection>
+			<!-- IP address of the dummy server to connect to -->
+			<ServerIp>192.168.60.14</ServerIp>
+			<!-- <ServerIp>172.18.1.1</ServerIp> -->
+			<!-- Port of the server to connect to -->
+			<ServerPort>50002</ServerPort>
+			<!-- Maximum amount of connection tries to the dummy server. If the limit is exceeded, the connection is aborted. -->
+			<ConnectionTries>5</ConnectionTries>
+			<!-- Timeout (in seconds) when trying to connect to the dummy server -->
+			<Timeout>5</Timeout>
+		</Connection>
+		<!-- Time to wait between connections, in seconds -->
+		<ConnectionDelay>
+			<Base>60</Base>
+			<AvgExtra>180</AvgExtra>
+		</ConnectionDelay>
+		<!-- Number of individual data exchanges to perform -->
+		<Exchanges>
+			<!-- Base amount of exchanges -->
+			<Base>3</Base>
+			<!-- Average additional amount of exchanges -->
+			<AvgExtra>5</AvgExtra>
+		</Exchanges>
+		<!-- Time to wait between individual data exchanges (float) -->
+		<ExchangeDelay>
+			<Min>0</Min>
+			<Max>3</Max>
+		</ExchangeDelay>
+	</Client>
+	<Server>
+		<!-- Port number to use when listening for connections -->
+		<Port>50002</Port>
+		<!-- Path to a file containing the private key the server will use to sign some of the packets it sends -->
+		<ServerKeyFile>data/server_key</ServerKeyFile>
+		<!-- Average time to respond to client requests -->
+		<AvgResponseDelay>0.5</AvgResponseDelay>
+	</Server>
+</Config>
